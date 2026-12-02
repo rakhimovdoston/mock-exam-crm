@@ -334,3 +334,53 @@ img {
     animation: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   ScrollShadowTable — capped-height table with animated edge fades.
+   -------------------------------------------------------------------------- */
+
+.scroll-shadow-table {
+  position: relative;
+}
+
+.scroll-shadow-table .ant-table-body {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+.scroll-shadow-table__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.scroll-shadow-table__fade--top {
+  background: linear-gradient(to bottom, var(--app-surface), transparent);
+  transform: translateY(-6px);
+}
+
+.scroll-shadow-table__fade--bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--app-surface), transparent);
+  transform: translateY(6px);
+  border-radius: 0 0 8px 8px;
+}
+
+.scroll-shadow-table__fade[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-shadow-table .ant-table-body {
+    scroll-behavior: auto;
+  }
+  .scroll-shadow-table__fade {
+    transition: none;
+  }
+}

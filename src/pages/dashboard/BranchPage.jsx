@@ -2,18 +2,18 @@ import React, { useEffect, useState } from "react";
 import useApiRequest from "../../hooks/useApiRequest";
 import {
   Button,
-  Flex,
+  Card,
   Form,
   Input,
   Modal,
   Select,
-  Table,
   Tag,
   Typography,
 } from "antd";
 import apiClient from "../../services/api";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import ScrollShadowTable from "../../components/ScrollShadowTable";
 
 const BranchPage = () => {
   const [refresh, setRefresh] = useState(0);
@@ -357,9 +357,13 @@ const BranchPage = () => {
 
   return (
     <>
-      <div>
-        <Flex justify="space-between" align="center">
-          <Typography.Title level={3}>Venues</Typography.Title>
+      <Card
+        title={
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            Venues
+          </Typography.Title>
+        }
+        extra={
           <Button
             type="primary"
             onClick={() => {
@@ -369,16 +373,20 @@ const BranchPage = () => {
           >
             Add New Venue
           </Button>
-        </Flex>
-        <Table
+        }
+        style={{ marginBottom: 24 }}
+        styles={{ body: { padding: 0 } }}
+      >
+        {/* Pagination stays off: hidden with position "none" it still paged
+            at 10 rows, leaving everything past the tenth unreachable. */}
+        <ScrollShadowTable
           key={"branch"}
           loading={loading}
           dataSource={data?.data?.branches}
           columns={columns}
           rowKey="id"
-          pagination={{ position: ["none", "none"] }}
         />
-      </div>
+      </Card>
       <Modal
         title="Add New Branch"
         open={showCreate}
@@ -633,9 +641,13 @@ const BranchPage = () => {
           </Form>
         </Modal>
       )}
-      <div>
-        <Flex justify="space-between" align="center">
-          <Typography.Title level={3}>Packages</Typography.Title>
+      <Card
+        title={
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            Packages
+          </Typography.Title>
+        }
+        extra={
           <Button
             type="primary"
             onClick={() => {
@@ -645,16 +657,20 @@ const BranchPage = () => {
           >
             Add New Package
           </Button>
-        </Flex>
-        <Table
+        }
+        style={{ marginBottom: 24 }}
+        styles={{ body: { padding: 0 } }}
+      >
+        {/* Pagination stays off: hidden with position "none" it still paged
+            at 10 rows, leaving everything past the tenth unreachable. */}
+        <ScrollShadowTable
           key={"package"}
           loading={loading}
           dataSource={data?.data?.packages}
           columns={columnsPackages}
           rowKey="id"
-          pagination={{ position: ["none", "none"] }}
         />
-      </div>
+      </Card>
     </>
   );
 };

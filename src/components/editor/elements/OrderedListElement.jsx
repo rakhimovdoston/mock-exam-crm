@@ -11,6 +11,7 @@ const OrderedListElement = ({
   const { isOver, dropProps } = useReturnDrop();
   const isBank = !is_passage;
 
+  
   const checkISDecimal = (element) => {
     return element.listStyleType === "decimal" ? element.start : 1;
   };
@@ -42,7 +43,16 @@ const OrderedListElement = ({
 
     return (
       <div style={{ width: "100%", overflowX: "auto" }}>
-        <table className="exam-matching-table">
+        {/* With table-layout: fixed the statement column only gets what the
+            56px option columns leave over, so on a narrow pane with many
+            options it collapsed to a letter per line. Reserving its width here
+            makes the wrapper scroll sideways instead. */}
+        <table
+          className="exam-matching-table"
+          style={{
+            minWidth: 260 + itemElement.headingOptions.length * 56,
+          }}
+        >
           <thead>
             <tr>
               <th></th>
